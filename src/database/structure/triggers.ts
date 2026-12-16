@@ -545,6 +545,41 @@ function trgCadVeic(): string[] {
                 END`,
     ];
 }
+//////////// veiculos
+
+function trgTipoOS(): string[] {
+    return [
+    ` DROP TRIGGER IF EXISTS ${publico}.trg_tiposOs_insert;`,
+
+    `CREATE TRIGGER ${publico}.trg_tiposOs_insert
+        AFTER INSERT  ON ${publico}.tipos_os
+        FOR EACH ROW
+        BEGIN
+            INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+            VALUES ('tipos_os', NEW.CODIGO, 'INSERT', 'PENDENTE');
+        END`,
+
+    ` DROP TRIGGER IF EXISTS ${publico}.trg_tiposOs_update;`,
+
+    `CREATE TRIGGER ${publico}.trg_tiposOs_update
+            AFTER UPDATE  ON ${publico}.tipos_os
+            FOR EACH ROW
+            BEGIN
+                INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+                VALUES ('tipos_os', NEW.CODIGO, 'UPDATE', 'PENDENTE');
+            END`,
+
+    `  DROP TRIGGER IF EXISTS ${publico}.trg_tiposOs_delete; `,
+
+    `CREATE TRIGGER ${publico}.trg_tiposOs_delete
+                AFTER DELETE ON ${publico}.tipos_os
+                FOR EACH ROW
+                BEGIN
+                    INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+                    VALUES ('tipos_os', OLD.CODIGO, 'DELETE', 'PENDENTE');
+                END`,
+    ];
+}
 
 
 ////////// lotes series
