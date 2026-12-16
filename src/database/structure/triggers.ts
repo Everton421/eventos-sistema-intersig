@@ -473,7 +473,7 @@ function trgCadPmar(): string[] {
     ];
 }
 
-//////////// marcas
+//////////// servicos
 
 function trgCadServ(): string[] {
     return [
@@ -508,6 +508,44 @@ function trgCadServ(): string[] {
                 END`,
     ];
 }
+
+
+//////////// veiculos
+
+function trgCadVeic(): string[] {
+    return [
+    ` DROP TRIGGER IF EXISTS ${publico}.trg_veiculos_insert;`,
+
+    `CREATE TRIGGER ${publico}.trg_veiculos_insert
+        AFTER INSERT  ON ${publico}.cad_veic
+        FOR EACH ROW
+        BEGIN
+            INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+            VALUES ('cad_veic', NEW.CODIGO, 'INSERT', 'PENDENTE');
+        END`,
+
+    ` DROP TRIGGER IF EXISTS ${publico}.trg_veiculos_update;`,
+
+    `CREATE TRIGGER ${publico}.trg_veiculos_update
+            AFTER UPDATE  ON ${publico}.cad_veic
+            FOR EACH ROW
+            BEGIN
+                INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+                VALUES ('cad_veic', NEW.CODIGO, 'UPDATE', 'PENDENTE');
+            END`,
+
+    `  DROP TRIGGER IF EXISTS ${publico}.trg_veiculos_delete; `,
+
+    `CREATE TRIGGER ${publico}.trg_veiculos_delete
+                AFTER DELETE ON ${publico}.cad_veic
+                FOR EACH ROW
+                BEGIN
+                    INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+                    VALUES ('cad_veic', OLD.CODIGO, 'DELETE', 'PENDENTE');
+                END`,
+    ];
+}
+
 
 ////////// lotes series
 
@@ -635,6 +673,7 @@ export type TriggerTableKey =
     | 'lote_serie_setor'
     | 'requerimentos'
     | 'cad_serv'
+    | 'cad_veic'
     ;
 
 export const triggerFactories: Record<TriggerTableKey, () => string[]> = {
@@ -652,6 +691,7 @@ export const triggerFactories: Record<TriggerTableKey, () => string[]> = {
     cad_pgru: trgCadPgru,
     cad_pmar: trgCadPmar,
     cad_serv: trgCadServ,
+    cad_veic: trgCadVeic,
     lotes_series: trgLotesSeries,
     lote_serie_setor: trgLoteSerieSetor,
     requerimentos: trgRequerimentos,
