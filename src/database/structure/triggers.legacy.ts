@@ -8,9 +8,9 @@ const financeiro = `\`${FINANCEIRO}\``
 
 export const sqlTriggers = [
 
-//////////// cad_prod
+    //////////// cad_prod
 
-        `DROP TRIGGER IF EXISTS ${publico}.trg_produtos_update;`,
+    `DROP TRIGGER IF EXISTS ${publico}.trg_produtos_update;`,
     `CREATE TRIGGER ${publico}.trg_produtos_update
         AFTER UPDATE ON ${publico}.cad_prod
         FOR EACH ROW
@@ -18,9 +18,9 @@ export const sqlTriggers = [
                 INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
                 VALUES ('cad_prod', OLD.CODIGO, 'UPDATE', 'PENDENTE');
         END`,
-    
-        `DROP TRIGGER IF EXISTS ${publico}.trg_produtos_delete;`,
-        
+
+    `DROP TRIGGER IF EXISTS ${publico}.trg_produtos_delete;`,
+
     `CREATE TRIGGER ${publico}.trg_produtos_delete
         AFTER DELETE ON ${publico}.cad_prod
         FOR EACH ROW
@@ -28,9 +28,9 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('cad_prod', OLD.CODIGO, 'DELETE', 'PENDENTE');
         END`,
-    
-        `DROP TRIGGER IF EXISTS ${publico}.trg_produtos_insert;`,
-        
+
+    `DROP TRIGGER IF EXISTS ${publico}.trg_produtos_insert;`,
+
     `CREATE TRIGGER ${publico}.trg_produtos_insert
         AFTER INSERT ON ${publico}.cad_prod
         FOR EACH ROW
@@ -38,10 +38,10 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('cad_prod', NEW.CODIGO, 'INSERT', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-//////////// prod_tabprecos
-        `DROP TRIGGER IF EXISTS ${publico}.trg_preco_produto_insert;`,
+    //////////// prod_tabprecos
+    `DROP TRIGGER IF EXISTS ${publico}.trg_preco_produto_insert;`,
     `CREATE TRIGGER ${publico}.trg_preco_produto_insert
         AFTER INSERT ON ${publico}.prod_tabprecos
         FOR EACH ROW
@@ -49,9 +49,9 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('prod_tabprecos', NEW.PRODUTO, 'INSERT', 'PENDENTE');
         END`,
-    
-        `DROP TRIGGER IF EXISTS ${publico}.trg_preco_produto_update;`,
-         
+
+    `DROP TRIGGER IF EXISTS ${publico}.trg_preco_produto_update;`,
+
     `CREATE TRIGGER ${publico}.trg_preco_produto_update
         AFTER UPDATE ON ${publico}.prod_tabprecos
         FOR EACH ROW
@@ -70,10 +70,10 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('prod_tabprecos', OLD.PRODUTO, 'DELETE', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-//////////// pro_orca
-        `DROP TRIGGER IF EXISTS ${vendas}.trg_pro_orca_update;`,
+    //////////// pro_orca
+    `DROP TRIGGER IF EXISTS ${vendas}.trg_pro_orca_update;`,
     `CREATE TRIGGER ${vendas}.trg_pro_orca_update
         AFTER UPDATE ON ${vendas}.pro_orca
         FOR EACH ROW
@@ -83,9 +83,9 @@ export const sqlTriggers = [
                 VALUES ('pro_orca', NEW.PRODUTO, 'UPDATE', 'PENDENTE');
             END IF;
         END`,
-    
-        `DROP TRIGGER IF EXISTS ${vendas}.trg_pro_orca_insert;`,
-     
+
+    `DROP TRIGGER IF EXISTS ${vendas}.trg_pro_orca_insert;`,
+
     `CREATE TRIGGER ${vendas}.trg_pro_orca_insert
         AFTER INSERT ON ${vendas}.pro_orca
         FOR EACH ROW
@@ -95,9 +95,9 @@ export const sqlTriggers = [
                 VALUES ('pro_orca', NEW.PRODUTO, 'UPDATE', 'PENDENTE');
             END IF;
         END`,
-////////////
-        
-//////////// prod_setor
+    ////////////
+
+    //////////// prod_setor
     `  DROP TRIGGER IF EXISTS ${estoque}.trg_prod_setor_insert;`,
     `CREATE TRIGGER ${estoque}.trg_prod_setor_insert
         AFTER INSERT ON ${estoque}.prod_setor
@@ -116,10 +116,10 @@ export const sqlTriggers = [
                 VALUES ('prod_setor', NEW.PRODUTO, 'UPDATE', 'PENDENTE', NEW.SETOR);
             END IF;
         END`,
-////////////
+    ////////////
 
-//////////// cad_clie clientes
-        ` DROP TRIGGER IF EXISTS ${publico}.trg_cad_clie_update;
+    //////////// cad_clie clientes
+    ` DROP TRIGGER IF EXISTS ${publico}.trg_cad_clie_update;
         `,
     `CREATE TRIGGER ${publico}.trg_cad_clie_update
         AFTER UPDATE ON ${publico}.cad_clie
@@ -149,9 +149,9 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('cad_clie', OLD.CODIGO, 'DELETE', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-//////////// trigger fornecedores
+    //////////// trigger fornecedores
     `
         DROP TRIGGER IF EXISTS ${publico}.trg_cad_forn_update;
         `,
@@ -184,10 +184,10 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('cad_forn', OLD.CODIGO, 'DELETE', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-    
-////////////  setores  
+
+    ////////////  setores  
     `DROP TRIGGER IF EXISTS ${estoque}.trg_setores_update;`,
     `CREATE TRIGGER ${estoque}.trg_setores_update
         AFTER UPDATE ON ${estoque}.setores
@@ -206,9 +206,9 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('setores', NEW.CODIGO, 'INSERT', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-////////////  recebimentos ct_receb
+    ////////////  recebimentos ct_receb
     `
       DROP TRIGGER IF EXISTS ${financeiro}.trg_ct_receb_update;
      `,
@@ -251,9 +251,9 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('ct_receb', OLD.CODIGO, 'DELETE', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-//////////// pedidos  cad_orca
+    //////////// pedidos  cad_orca
     `  DROP TRIGGER IF EXISTS ${vendas}.trg_pedidos_update;`,
     `CREATE TRIGGER ${vendas}.trg_pedidos_update
         AFTER UPDATE ON ${vendas}.cad_orca
@@ -294,9 +294,9 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('cad_orca', OLD.CODIGO, 'DELETE', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-//////////// pedidos  de compra 
+    //////////// pedidos  de compra 
     `  DROP TRIGGER IF EXISTS ${vendas}.trg_comp_update;`,
     `CREATE TRIGGER ${vendas}.trg_comp_update
         AFTER UPDATE ON ${vendas}.cad_comp
@@ -336,9 +336,9 @@ export const sqlTriggers = [
             INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
             VALUES ('cad_comp', OLD.CODIGO, 'DELETE', 'PENDENTE');
         END`,
-////////////
+    ////////////
 
-//////////// cad_nf
+    //////////// cad_nf
     `  DROP TRIGGER IF EXISTS ${vendas}.trg_notas_update;`,
     `CREATE TRIGGER ${vendas}.trg_notas_update
         AFTER UPDATE ON ${vendas}.cad_nf
@@ -359,9 +359,9 @@ export const sqlTriggers = [
             VALUES ('cad_nf', NEW.CODIGO, 'INSERT', 'PENDENTE');
         END`,
 
-////////////
+    ////////////
 
-//////////// grupos
+    //////////// grupos
 
     ` DROP TRIGGER IF EXISTS ${publico}.trg_grupos_insert;`,
 
@@ -393,9 +393,9 @@ export const sqlTriggers = [
                     INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
                     VALUES ('cad_pgru', OLD.CODIGO, 'DELETE', 'PENDENTE');
                 END`,
-////////////
+    ////////////
 
-//////////// marcas
+    //////////// marcas
     ` DROP TRIGGER IF EXISTS ${publico}.trg_marcas_insert;`,
 
     `CREATE TRIGGER ${publico}.trg_marcas_insert
@@ -425,9 +425,9 @@ export const sqlTriggers = [
                     INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
                     VALUES ('cad_pmar', OLD.CODIGO, 'DELETE', 'PENDENTE');
                 END`,
-////////////
+    ////////////
 
-////////// lotes series
+    ////////// lotes series
     ` DROP TRIGGER IF EXISTS ${publico}.trg_lotes_series_insert;`,
 
     `CREATE TRIGGER ${publico}.trg_lotes_series_insert
@@ -457,9 +457,9 @@ export const sqlTriggers = [
                     INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
                     VALUES ('lotes_series', OLD.CODIGO, 'DELETE', 'PENDENTE');
                 END`,
-/////////////////
+    /////////////////
 
-////////// lote serie setor 
+    ////////// lote serie setor 
 
     ` DROP TRIGGER IF EXISTS ${estoque}.trg_lote_serie_setor_insert;`,
 
@@ -491,11 +491,11 @@ export const sqlTriggers = [
                     INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status,setor)
                     VALUES ('lote_serie_setor', OLD.id, 'DELETE', 'PENDENTE', OLD.SETOR);
                 END`,
-/////////////////
+    /////////////////
 
-///////////////// requerimentos
+    ///////////////// requerimentos
 
-      ` DROP TRIGGER IF EXISTS ${vendas}.trg_requerimentos_insert;`,
+    ` DROP TRIGGER IF EXISTS ${vendas}.trg_requerimentos_insert;`,
 
     `CREATE TRIGGER ${vendas}.trg_requerimentos_insert
             AFTER INSERT ON ${vendas}.requerimentos
@@ -505,7 +505,7 @@ export const sqlTriggers = [
                 VALUES ('requerimentos', NEW.CODIGO, 'INSERT', 'PENDENTE');
             END`,
 
-   ` DROP TRIGGER IF EXISTS ${vendas}.trg_requerimentos_update;`,
+    ` DROP TRIGGER IF EXISTS ${vendas}.trg_requerimentos_update;`,
 
     `CREATE TRIGGER ${vendas}.trg_requerimentos_update
             AFTER UPDATE  ON ${vendas}.requerimentos
@@ -515,7 +515,7 @@ export const sqlTriggers = [
                 VALUES ('requerimentos', NEW.CODIGO, 'UPDATE', 'PENDENTE', 0);
           END`,
 
-   ` DROP TRIGGER IF EXISTS ${vendas}.trg_requerimentos_delete;`,
+    ` DROP TRIGGER IF EXISTS ${vendas}.trg_requerimentos_delete;`,
     `CREATE TRIGGER ${vendas}.trg_requerimentos_delete
                 AFTER DELETE ON ${vendas}.requerimentos
                 FOR EACH ROW
@@ -525,3 +525,4 @@ export const sqlTriggers = [
                 END`,
 
 ];
+ 
