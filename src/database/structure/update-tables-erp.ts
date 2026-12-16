@@ -32,6 +32,12 @@ export const sqlUpdateTablesERP = [
      `,
       `ALTER TABLE ${vendas}.cad_comp 
         ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
+     `,
+      `ALTER TABLE ${vendas}.cad_serv 
+        ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
+     `,
+      `ALTER TABLE ${vendas}.cad_veic
+        ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
      `
 
 ]
