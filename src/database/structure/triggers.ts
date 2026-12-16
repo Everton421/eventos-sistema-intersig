@@ -473,6 +473,42 @@ function trgCadPmar(): string[] {
     ];
 }
 
+//////////// marcas
+
+function trgCadServ(): string[] {
+    return [
+    ` DROP TRIGGER IF EXISTS ${publico}.trg_servicos_insert;`,
+
+    `CREATE TRIGGER ${publico}.trg_servicos_insert
+        AFTER INSERT  ON ${publico}.cad_serv
+        FOR EACH ROW
+        BEGIN
+            INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+            VALUES ('cad_serv', NEW.CODIGO, 'INSERT', 'PENDENTE');
+        END`,
+
+    ` DROP TRIGGER IF EXISTS ${publico}.trg_servicos_update;`,
+
+    `CREATE TRIGGER ${publico}.trg_servicos_update
+            AFTER UPDATE  ON ${publico}.cad_serv
+            FOR EACH ROW
+            BEGIN
+                INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+                VALUES ('cad_serv', NEW.CODIGO, 'UPDATE', 'PENDENTE');
+            END`,
+
+    `  DROP TRIGGER IF EXISTS ${publico}.trg_servicos_delete; `,
+
+    `CREATE TRIGGER ${publico}.trg_servicos_delete
+                AFTER DELETE ON ${publico}.cad_serv
+                FOR EACH ROW
+                BEGIN
+                    INSERT INTO ${databaseEventos}.eventos_sistema(tabela_origem, id_registro, tipo_evento, status)
+                    VALUES ('cad_serv', OLD.CODIGO, 'DELETE', 'PENDENTE');
+                END`,
+    ];
+}
+
 ////////// lotes series
 
 function trgLotesSeries(): string[] {
@@ -597,7 +633,9 @@ export type TriggerTableKey =
     | 'cad_pmar'
     | 'lotes_series'
     | 'lote_serie_setor'
-    | 'requerimentos';
+    | 'requerimentos'
+    | 'cad_serv'
+    ;
 
 export const triggerFactories: Record<TriggerTableKey, () => string[]> = {
     cad_prod: trgCadProd,
@@ -613,6 +651,7 @@ export const triggerFactories: Record<TriggerTableKey, () => string[]> = {
     cad_nf: trgCadNf,
     cad_pgru: trgCadPgru,
     cad_pmar: trgCadPmar,
+    cad_serv: trgCadServ,
     lotes_series: trgLotesSeries,
     lote_serie_setor: trgLoteSerieSetor,
     requerimentos: trgRequerimentos,
