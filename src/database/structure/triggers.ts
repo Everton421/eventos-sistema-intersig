@@ -709,6 +709,7 @@ export type TriggerTableKey =
     | 'requerimentos'
     | 'cad_serv'
     | 'cad_veic'
+    | 'tipos_os'
     ;
 
 export const triggerFactories: Record<TriggerTableKey, () => string[]> = {
@@ -727,6 +728,7 @@ export const triggerFactories: Record<TriggerTableKey, () => string[]> = {
     cad_pmar: trgCadPmar,
     cad_serv: trgCadServ,
     cad_veic: trgCadVeic,
+    tipos_os: trgTipoOS,
     lotes_series: trgLotesSeries,
     lote_serie_setor: trgLoteSerieSetor,
     requerimentos: trgRequerimentos,
