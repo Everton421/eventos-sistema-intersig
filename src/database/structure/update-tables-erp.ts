@@ -19,12 +19,19 @@ export const sqlUpdateTablesERP = [
         ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();`,
     //# estoque
     `  ALTER TABLE ${estoque}.lote_serie_setor
-    ADD column if not exists DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();`,
+    ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();`,
     `  ALTER TABLE ${estoque}.setores
-      ADD column if not exists DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
+      ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
     `,
     //# vendas
      `ALTER TABLE ${vendas}.requerimentos 
-        ADD column if not exists DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
+        ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
+     `,
+     `ALTER TABLE ${vendas}.cad_orca 
+        ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
+     `,
+      `ALTER TABLE ${vendas}.cad_comp 
+        ADD column IF NOT EXISTS DATA_RECAD timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp();
      `
+
 ]
